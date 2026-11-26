@@ -1,10 +1,12 @@
-foreach(tests matvec_rotom_tests matvec_rotom_profile matvec_heir_profile matvec_roll_rotom_profile)
+foreach(tests matvec_rotom_tests matvec_rotom_profile matvec_heir_profile matvec_roll_rotom_profile matvec_roll_heir_profile)
   add_executable(${tests} ${tests}.cpp)
 
   if(tests STREQUAL "matvec_heir_profile")
     set(matvec_library matvec_heir_openfhe)
   elseif(tests STREQUAL "matvec_roll_rotom_profile")
     set(matvec_library matvec_roll_rotom_openfhe)
+  elseif(tests STREQUAL "matvec_roll_heir_profile")
+    set(matvec_library matvec_roll_heir_openfhe)
   else()
     set(matvec_library matvec_rotom_openfhe)
   endif()
